@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
 import Typewriter from "./Typewriter";
-import ParticleBackground from "./ParticleBackground";
 
 const CV_URL = "/cv.pdf";
 
@@ -9,9 +8,8 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0f0f14] px-4 pt-20"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0f0f14]/85 px-4 pt-20"
     >
-      <ParticleBackground />
       <div className="relative z-10 max-w-3xl text-center">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}

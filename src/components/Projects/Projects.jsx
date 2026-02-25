@@ -28,7 +28,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative scroll-mt-20 bg-[#0f0f14] px-4 py-20 md:px-6"
+      className="relative scroll-mt-20 bg-[#0f0f14]/85 px-4 py-20 md:px-6"
     >
       <div className="mx-auto max-w-6xl">
         <motion.h2

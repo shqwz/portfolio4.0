@@ -25,10 +25,10 @@ export default function ParticleBackground() {
         particles.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          radius: Math.random() * 2 + 0.5,
+          radius: Math.random() * 2.5 + 2,
           vx: (Math.random() - 0.5) * 0.5,
           vy: (Math.random() - 0.5) * 0.5,
-          opacity: Math.random() * 0.5 + 0.2,
+          opacity: Math.random() * 0.15 + 0.85,
         });
       }
     }
@@ -43,9 +43,19 @@ export default function ParticleBackground() {
         if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
+        const glowRadius = p.radius * 4;
+        const gradient = ctx.createRadialGradient(
+          p.x, p.y, 0,
+          p.x, p.y, glowRadius
+        );
+        gradient.addColorStop(0, `rgba(216, 180, 254, ${p.opacity})`);
+        gradient.addColorStop(0.3, `rgba(192, 132, 252, ${p.opacity * 0.5})`);
+        gradient.addColorStop(0.6, `rgba(167, 139, 250, ${p.opacity * 0.15})`);
+        gradient.addColorStop(1, "rgba(139, 92, 246, 0)");
+
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(79, 70, 229, ${p.opacity})`;
+        ctx.arc(p.x, p.y, glowRadius, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
         ctx.fill();
       });
 
@@ -65,7 +75,7 @@ export default function ParticleBackground() {
     <canvas
       ref={canvasRef}
       className="absolute inset-0 h-full w-full"
-      style={{ pointerEvents: "none" }}
+      style={{ pointerEvents: "none", width: "100%", height: "100%" }}
       aria-hidden
     />
   );
