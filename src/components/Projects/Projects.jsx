@@ -45,12 +45,12 @@ export default function Projects() {
           variants={container}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid gap-8 sm:grid-cols-2"
         >
           {projectsData.map((project) => (
-            <motion.div key={project.id} variants={item}>
+            <motion.div key={project.id} variants={item} className="flex h-full">
               {selectedId === project.id ? (
-                <div className="aspect-video rounded-2xl" aria-hidden />
+                <div className="aspect-video w-full rounded-2xl" aria-hidden />
               ) : (
                 <ProjectCard
                   project={project}

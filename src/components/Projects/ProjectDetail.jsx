@@ -26,7 +26,7 @@ export default function ProjectDetail({ project, onClose }) {
             <img
               src={project.image}
               alt={project.title}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-top"
             />
           </div>
           <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl">
