@@ -3,17 +3,16 @@ import { motion } from "framer-motion";
 export default function ProjectCard({ project, onClick }) {
   return (
     <motion.article
-      layoutId={`project-${project.id}`}
       onClick={onClick}
-      className="glass-card group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl transition hover:border-[#4f46e5]/30"
+      className="glass-card group flex h-full w-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl transition hover:border-[#4f46e5]/30"
       whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
     >
-      <div className="aspect-video shrink-0 overflow-hidden bg-slate-800">
+      <div className="aspect-video min-w-0 shrink-0 overflow-hidden bg-slate-800">
         <img
           src={project.image}
           alt={project.title}
-          className="h-full w-full object-cover object-top transition group-hover:scale-105"
+          className="h-full w-full min-w-0 object-cover object-top"
         />
       </div>
       <div className="flex min-h-[140px] flex-1 flex-col p-6">
