@@ -92,3 +92,9 @@ export const experience = [
       "Вёрстка лендингов и небольших сайтов для клиентов на HTML, CSS и JavaScript.",
   },
 ];
+
+export const contact = {
+  telegram: "https://t.me/shqwlp",
+  instagram: "https://instagram.com/shqw___",
+  email: "anton_lazurin@mail.ru",
+};
