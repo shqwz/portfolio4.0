@@ -3,11 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { href: "#hero", label: "Главная" },
-  { href: "#skills", label: "Навыки" },
+  { href: "#hero", label: "Портфолио" },
+  { href: "#skills", label: "Услуги" },
   { href: "#projects", label: "Проекты" },
-  { href: "#experience", label: "Опыт" },
-  { href: "#contact", label: "Контакты" },
+  { href: "#experience", label: "Обо мне" },
+  { href: "#footer", label: "Контакты" },
 ];
 
 function handleNavClick(e, href) {

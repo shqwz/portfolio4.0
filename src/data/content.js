@@ -94,7 +94,12 @@ export const experience = [
 ];
 
 export const contact = {
+  name: "Портфолио",
+  role: "Frontend Developer",
   telegram: "https://t.me/shqwlp",
+  telegramHandle: "@shqwlp",
   instagram: "https://instagram.com/shqw___",
+  instagramHandle: "shqw___",
+  github: "https://github.com/shqwz",
   email: "anton_lazurin@mail.ru",
 };
