@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { projects as projectsData } from "../../data/content";
 import ProjectCard from "./ProjectCard";
@@ -19,14 +19,19 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
 };
 
-export default function Projects() {
+export default function Projects({ onModalOpenChange }) {
   const [selectedId, setSelectedId] = useState(null);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { amount: 0.15, once: true });
 
-  const selectedProject = selectedId
-    ? projectsData.find((p) => p.id === selectedId) ?? null
-    : null;
+  const selectedProject =
+    selectedId != null
+      ? projectsData.find((p) => p.id === selectedId) ?? null
+      : null;
+
+  useEffect(() => {
+    onModalOpenChange?.(selectedId != null);
+  }, [selectedId, onModalOpenChange]);
 
   const handleClose = useCallback(() => setSelectedId(null), []);
 

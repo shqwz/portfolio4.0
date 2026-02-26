@@ -29,7 +29,7 @@ export default function ProjectDetail({ project, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby={`project-title-${project.id}`}
-      className="fixed left-1/2 top-20 bottom-4 z-50 flex w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 flex-col overflow-hidden rounded-2xl glass border border-white/10 bg-[#0f0f14]/95 shadow-2xl backdrop-blur-xl md:top-24 md:bottom-8 md:w-[calc(100%-4rem)]"
+      className="fixed left-1/2 top-4 bottom-4 z-50 flex w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 flex-col overflow-hidden rounded-2xl glass border border-white/10 bg-[#0f0f14]/95 shadow-2xl backdrop-blur-xl md:top-6 md:bottom-8 md:w-[calc(100%-4rem)]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

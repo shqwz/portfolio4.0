@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Download } from "lucide-react";
 import Typewriter from "./Typewriter";
 
-const CV_URL = "/cv.pdf";
+const CV_URL = "/images/resume.pdf";
 
 export default function Hero() {
   return (

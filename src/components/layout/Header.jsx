@@ -16,11 +16,19 @@ function handleNavClick(e, href) {
   if (el) el.scrollIntoView({ behavior: "smooth" });
 }
 
-export default function Header() {
+const HEADER_TRANSITION = { duration: 0.3, ease: [0.32, 0.72, 0, 1] };
+
+export default function Header({ isModalOpen = false }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/5 bg-[#0f0f14]/80 backdrop-blur-md">
+    <motion.div
+      className="fixed left-0 right-0 top-0 z-50"
+      initial={false}
+      animate={{ y: isModalOpen ? "-100%" : 0 }}
+      transition={HEADER_TRANSITION}
+    >
+      <header className="border-b border-white/5 bg-[#0f0f14]/80 backdrop-blur-md">
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-5 md:px-8">
         {/* Логотип */}
         <a
@@ -111,6 +119,7 @@ export default function Header() {
           </>
         )}
       </AnimatePresence>
-    </header>
+      </header>
+    </motion.div>
   );
 }
