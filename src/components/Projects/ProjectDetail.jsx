@@ -35,20 +35,19 @@ export default function ProjectDetail({ project, onClose }) {
       exit={{ opacity: 0 }}
       transition={MODAL_TRANSITION}
     >
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-6 md:p-10">
-        <div className="mb-4 flex shrink-0 justify-end md:mb-6">
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Закрыть"
-            className="rounded-xl p-2.5 text-slate-400 outline-none transition hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-[#4f46e5]/50"
-          >
-            <X size={24} aria-hidden />
-          </button>
-        </div>
+      {/* Крестик: поверх контента, не скроллится — всегда в углу по всей высоте карточки */}
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Закрыть"
+        className="absolute right-3 top-3 z-10 rounded-xl border border-white/15 bg-[#0f0f14]/90 p-2.5 text-slate-300 shadow-lg outline-none transition hover:border-[#4f46e5]/40 hover:bg-[#4f46e5]/20 hover:text-white focus-visible:ring-2 focus-visible:ring-[#4f46e5]/50 md:right-4 md:top-4"
+      >
+        <X size={24} aria-hidden />
+      </button>
 
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pt-4 pb-6 md:px-10 md:pt-5 md:pb-10">
         <div className="mx-auto w-full flex-1">
-          <div className="mb-8 aspect-video overflow-hidden rounded-xl bg-slate-800">
+          <div className="mb-6 aspect-video overflow-hidden rounded-xl bg-slate-800 md:mb-8">
             <img
               src={project.image}
               alt=""
