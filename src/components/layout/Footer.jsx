@@ -112,6 +112,16 @@ export default function Footer() {
               Услуги
             </a>
             <a
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo("#projects");
+              }}
+              className="text-sm text-slate-400 transition hover:text-white"
+            >
+              Проекты
+            </a>
+            <a
               href="#experience"
               onClick={(e) => {
                 e.preventDefault();

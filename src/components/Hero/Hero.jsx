@@ -8,9 +8,23 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0f0f14]/85 px-4 pt-20"
+      className="relative flex min-h-screen items-center justify-end overflow-hidden bg-[#0f0f14]/85 px-4 pt-20"
     >
-      <div className="relative z-10 max-w-3xl text-center">
+      {/* Силуэт: ч/б, нижняя граница круглая */}
+      <div
+        className="pointer-events-none absolute inset-0 flex items-end justify-center overflow-hidden sm:justify-start"
+        aria-hidden
+      >
+        <div className="overflow-hidden rounded-b-[30%]">
+          <img
+src="/images/im.png"
+          alt=""
+          className="h-[min(85vh,720px)] w-auto max-w-[90vw] object-contain object-bottom opacity-95"
+          />
+        </div>
+      </div>
+
+      <div className="relative z-10 ml-auto max-w-3xl text-left md:pr-8 lg:pr-16">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
