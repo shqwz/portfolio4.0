@@ -37,7 +37,6 @@ export default function Experience() {
         </motion.h2>
 
         <motion.div
-          ref={ref}
           variants={container}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
@@ -67,7 +66,9 @@ export default function Experience() {
                 <h3 className="mb-1 text-lg font-semibold text-white">
                   {exp.role}
                 </h3>
-                <p className="mb-3 text-slate-400">{exp.company}</p>
+                {exp.company ? (
+                  <p className="mb-3 text-slate-400">{exp.company}</p>
+                ) : null}
                 <p className="text-sm leading-relaxed text-slate-300">
                   {exp.description}
                 </p>

@@ -17,7 +17,7 @@ export default function Hero() {
       >
         <div className="overflow-hidden rounded-b-[30%]">
           <img
-src="/images/im.png"
+src="/images/im1.png"
           alt=""
           className="h-[min(85vh,720px)] w-auto max-w-[90vw] object-contain object-bottom opacity-95"
           />
